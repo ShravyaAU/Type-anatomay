@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Type Anatomy</title>
+<style>
+  :root{
+    --ink:#111111;
+    --paper:#f6f0e3;
+    --gold:#FFC627;
+    --muted:#6f6a61;
+    --white:#ffffff;
+    --good:#0f6b45;
+    --bad:#9d2a20;
+    --line:#d7cfbf;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: Inter, Arial, Helvetica, sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    min-height:100vh;
+  }
+  button{font:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:24px}
+  .topbar{
+    display:flex;justify-content:space-between;align-items:center;
+    gap:16px;padding:4px 0 18px;border-bottom:2px solid var(--ink);
+  }
+  .brand{
+    font-family:"Arial Narrow",Impact,sans-serif;
+    font-stretch:condensed;
+    font-weight:900;
+    letter-spacing:.02em;
+    font-size:clamp(28px,5vw,54px);
+    line-height:.9;
+    text-transform:uppercase;
+  }
+  .brand span{background:var(--gold);padding:0 .12em}
+  .stats{display:flex;gap:22px;font-weight:800;font-size:14px;text-transform:uppercase}
+  .stage{
+    display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);
+    gap:28px;padding-top:28px;
+  }
+  .card{
+    background:var(--white);
+    border:2px solid var(--ink);
+    box-shadow:7px 7px 0 var(--ink);
+  }
+  .glyph-card{min-height:575px;display:flex;flex-direction:column}
+  .eyebrow{
+    padding:14px 18px;
+    border-bottom:2px solid var(--ink);
+    display:flex;justify-content:space-between;gap:10px;
+    text-transform:uppercase;font-size:12px;font-weight:900;letter-spacing:.08em
+  }
+  .glyph-area{
+    flex:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:430px;
+    position:relative;
+    overflow:hidden;
+    background:
+      linear-gradient(to right, transparent 49.85%, rgba(0,0,0,.07) 50%, transparent 50.15%),
+      linear-gradient(to bottom, transparent 73.7%, rgba(0,0,0,.13) 74%, transparent 74.3%);
+  }
+  .glyph{
+    position:relative;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:clamp(250px,34vw,430px);
+    line-height:.78;
+    font-weight:700;
+    user-select:none;
+  }
+  .glyph .base{color:var(--ink)}
+  .highlight{
+    position:absolute;
+    background:var(--gold);
+    border:3px solid var(--ink);
+    border-radius:999px;
+    box-shadow:0 0 0 4px rgba(255,198,39,.22);
+    pointer-events:none;
+  }
+  .line-highlight{
+    position:absolute;left:6%;right:6%;height:9px;background:var(--gold);
+    border:2px solid var(--ink);box-shadow:0 0 0 3px rgba(255,198,39,.22);
+  }
+  .label-strip{
+    border-top:2px solid var(--ink);
+    padding:16px 18px;
+    font-size:14px;
+    color:var(--muted);
+  }
+  .panel{padding:24px}
+  .prompt{
+    font-family:"Arial Narrow",Impact,sans-serif;
+    font-weight:900;
+    text-transform:uppercase;
+    font-size:clamp(34px,5vw,62px);
+    line-height:.92;
+    margin:0 0 8px;
+  }
+  .sub{margin:0 0 22px;color:var(--muted);font-weight:600}
+  .answers{display:grid;gap:12px}
+  .answer{
+    border:2px solid var(--ink);
+    background:var(--white);
+    padding:15px 16px;
+    text-align:left;
+    font-weight:900;
+    cursor:pointer;
+    transition:.12s ease;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .answer:hover,.answer:focus{
+    transform:translate(-2px,-2px);
+    box-shadow:4px 4px 0 var(--ink);
+    outline:none;
+  }
+  .answer[disabled]{cursor:default;opacity:.72;transform:none;box-shadow:none}
+  .answer.correct{background:var(--gold);opacity:1}
+  .answer.wrong{background:#f4d6d2}
+  .kbd{
+    width:28px;height:28px;display:grid;place-items:center;
+    border:1px solid var(--ink);font-size:12px;background:var(--paper)
+  }
+  .feedback{
+    min-height:112px;margin-top:18px;padding:15px 16px;border:2px solid var(--ink);
+    background:var(--paper);display:none
+  }
+  .feedback.show{display:block}
+  .feedback strong{display:block;font-size:18px;margin-bottom:6px}
+  .next{
+    margin-top:16px;width:100%;padding:14px 18px;border:2px solid var(--ink);
+    background:var(--ink);color:var(--white);font-weight:900;cursor:pointer;
+  }
+  .next:hover,.next:focus{background:var(--gold);color:var(--ink);outline:none}
+  .progress{height:10px;background:#e4dccd;border:1px solid var(--ink);margin-top:18px}
+  .progress > div{height:100%;background:var(--gold);width:0%}
+  .start-screen,.end-screen{
+    max-width:840px;margin:50px auto;background:var(--white);border:2px solid var(--ink);
+    box-shadow:9px 9px 0 var(--ink);padding:34px;
+  }
+  .start-screen h1,.end-screen h1{
+    font-family:"Arial Narrow",Impact,sans-serif;font-size:clamp(54px,9vw,100px);
+    line-height:.83;text-transform:uppercase;margin:0 0 20px
+  }
+  .start-screen p,.end-screen p{font-size:18px;line-height:1.5}
+  .start-btn,.restart-btn{
+    border:2px solid var(--ink);background:var(--gold);padding:16px 22px;
+    font-weight:900;text-transform:uppercase;cursor:pointer;box-shadow:5px 5px 0 var(--ink)
+  }
+  .small{font-size:13px;color:var(--muted)}
+  .review{
+    margin-top:22px;padding-top:18px;border-top:2px solid var(--ink)
+  }
+  .hidden{display:none !important}
+  @media(max-width:820px){
+    .stage{grid-template-columns:1fr}
+    .glyph-card{min-height:470px}
+    .glyph-area{min-height:330px}
+    .stats{gap:10px;flex-wrap:wrap;justify-content:flex-end}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{scroll-behavior:auto!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section id="start" class="start-screen">
+    <div class="brand">TYPE <span>ANATOMY</span></div>
+    <h1>WHAT AM I LOOKING AT?</h1>
+    <p>Identify the highlighted part of each letterform. Every round randomizes the letters, anatomy terms, and answer order so memorizing the sequence will not save you. Typography demands eyeballs. 👀</p>
+    <p><strong>15 questions.</strong> +100 points on the first try, +50 on the second. After two misses, the answer is revealed.</p>
+    <button class="start-btn" id="startBtn">Start Game</button>
+    <p class="small">Keyboard: press 1–4 to answer. Enter advances after feedback.</p>
+  </section>
+
+  <section id="game" class="hidden" aria-live="polite">
+    <div class="topbar">
+      <div class="brand">TYPE <span>ANATOMY</span></div>
+      <div class="stats">
+        <div>Question <span id="qNum">1</span>/15</div>
+        <div>Score <span id="score">0</span></div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <section class="card glyph-card">
+        <div class="eyebrow"><span id="familyLabel">Serif</span><span id="caseLabel">Lowercase</span></div>
+        <div class="glyph-area" id="glyphArea">
+          <div class="glyph" id="glyph">
+            <span class="base" id="char">g</span>
+            <span class="highlight" id="spot"></span>
+          </div>
+          <div class="line-highlight hidden" id="guideLine"></div>
+        </div>
+        <div class="label-strip">Identify only the <strong>highlighted feature</strong>.</div>
+      </section>
+
+      <aside class="card panel">
+        <h2 class="prompt">NAME THAT PART.</h2>
+        <p class="sub" id="hint">Choose the typographic anatomy term that matches the highlight.</p>
+        <div class="answers" id="answers"></div>
+        <div class="feedback" id="feedback"></div>
+        <button class="next hidden" id="nextBtn">Next Letter →</button>
+        <div class="progress"><div id="bar"></div></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="end" class="end-screen hidden">
+    <div class="brand">TYPE <span>ANATOMY</span></div>
+    <h1 id="rank">ANATOMY ACE</h1>
+    <p id="finalScore"></p>
+    <div class="review" id="review"></div>
+    <button class="restart-btn" id="restartBtn">Play Again</button>
+  </section>
+</main>
+
+<script>
+const TOTAL = 15;
+
+/*
+  Highlight coordinates are intentionally proportional/approximate.
+  They create a fast classroom identification game without needing
+  externally hosted SVG glyph files.
+*/
+const bank = [
+  {term:"Ascender", chars:["b","d","h","k","l"], family:"serif", pos:[48,6,11,26], explain:"An ascender is the portion of a lowercase letter that rises above the x-height."},
+  {term:"Descender", chars:["g","j","p","q","y"], family:"serif", pos:[48,70,12,25], explain:"A descender extends below the baseline."},
+  {term:"Bowl", chars:["B","D","P","R","b","d","p","q"], family:"serif", pos:[56,30,25,28], explain:"A bowl is a curved stroke that encloses or partially encloses a space."},
+  {term:"Counter", chars:["A","B","D","O","P","R","a","b","d","e","o","p","q"], family:"serif", pos:[52,38,15,18], explain:"A counter is the enclosed or partially enclosed negative space inside a character."},
+  {term:"Aperture", chars:["C","G","c","e"], family:"sans", pos:[73,43,17,18], explain:"An aperture is the opening of a partially enclosed counter."},
+  {term:"Stem", chars:["B","D","E","F","H","I","K","L","P","R"], family:"serif", pos:[22,15,9,62], explain:"The stem is a principal vertical or diagonal stroke."},
+  {term:"Crossbar", chars:["A","H","e","f","t"], family:"serif", pos:[43,43,30,8], explain:"A crossbar is a horizontal stroke connecting or crossing other strokes."},
+  {term:"Arm", chars:["E","F","K","T"], family:"serif", pos:[54,20,28,10], explain:"An arm is a horizontal or upward stroke that is attached at one end and free at the other."},
+  {term:"Leg", chars:["K","R"], family:"serif", pos:[59,56,18,26], explain:"A leg is a downward-sloping stroke, commonly seen in K and R."},
+  {term:"Shoulder", chars:["h","m","n"], family:"serif", pos:[55,31,29,17], explain:"The shoulder is the curved stroke projecting from a stem, as in h, m, and n."},
+  {term:"Spine", chars:["S","s"], family:"serif", pos:[47,27,21,45], explain:"The spine is the main curved stroke of S or s."},
+  {term:"Tail", chars:["Q","R","j"], family:"serif", pos:[62,66,20,18], explain:"A tail is a descending or decorative stroke at the end of a character."},
+  {term:"Ear", chars:["g"], family:"serif", pos:[69,22,14,10], explain:"The ear is the small stroke projecting from the upper-right side of a double-story g."},
+  {term:"Link", chars:["g"], family:"serif", pos:[49,48,9,12], explain:"The link is the connecting stroke between the upper bowl and lower loop of a double-story g."},
+  {term:"Loop", chars:["g"], family:"serif", pos:[49,63,27,22], explain:"The loop is the lower enclosed portion of a double-story g."},
+  {term:"Terminal", chars:["a","c","f","j","r","s"], family:"serif", pos:[72,60,13,10], explain:"A terminal is the end of a stroke that does not finish with a serif."},
+  {term:"Finial", chars:["a","c","e"], family:"serif", pos:[70,25,13,10], explain:"A finial is a tapered or ornamental end stroke."},
+  {term:"Spur", chars:["G","b"], family:"serif", pos:[70,58,12,10], explain:"A spur is a small projection from a main stroke."},
+  {term:"Serif", chars:["E","F","H","I","L","T"], family:"serif", pos:[18,76,24,8], explain:"A serif is a finishing stroke attached to the end of a main stroke."},
+  {term:"Bracket", chars:["I","H","E"], family:"serif", pos:[29,67,12,10], explain:"A bracket is the curved transition connecting a serif to a stem."},
+  {term:"Vertex", chars:["A","M","N","V","W"], family:"sans", pos:[49,66,15,12], explain:"A vertex is the outer point where two strokes meet, usually at the bottom."},
+  {term:"Apex", chars:["A","M","N"], family:"sans", pos:[49,5,15,12], explain:"An apex is the upper point where two strokes meet."},
+  {term:"Crotch", chars:["K","M","N","V","W"], family:"sans", pos:[50,44,15,12], explain:"A crotch is the inner angle where two strokes meet."},
+  {term:"Tittle", chars:["i","j"], family:"sans", pos:[49,5,11,11], explain:"The tittle is the dot above a lowercase i or j."},
+  {term:"Eye", chars:["e"], family:"serif", pos:[49,43,17,13], explain:"The eye is the enclosed counter of a lowercase e."},
+  {term:"Beak", chars:["E","F","L"], family:"serif", pos:[78,18,13,10], explain:"A beak is a sharp terminal found on some serif letterforms."},
+  {term:"Baseline", chars:["H","O","a","x"], family:"sans", line:"baseline", explain:"The baseline is the invisible line on which most letters sit."},
+  {term:"X-height", chars:["x","a","e","n"], family:"sans", line:"xheight", explain:"X-height is the height of the main body of lowercase letters, measured from the baseline."},
+  {term:"Cap height", chars:["H","E","O","T"], family:"sans", line:"cap", explain:"Cap height is the height of uppercase letters measured from the baseline."},
+  {term:"Descender line", chars:["g","p","q","y"], family:"sans", line:"descender", explain:"The descender line marks the lowest extent of descending lowercase forms."}
+];
+
+const distractorGroups = {
+  "Ascender":["Descender","Stem","Cap height"],
+  "Descender":["Ascender","Tail","Baseline"],
+  "Bowl":["Counter","Shoulder","Loop"],
+  "Counter":["Bowl","Aperture","Eye"],
+  "Aperture":["Counter","Terminal","Bowl"],
+  "Stem":["Arm","Leg","Spine"],
+  "Crossbar":["Arm","Stem","Serif"],
+  "Arm":["Crossbar","Leg","Stem"],
+  "Leg":["Arm","Tail","Stem"],
+  "Shoulder":["Bowl","Arm","Spine"],
+  "Spine":["Stem","Shoulder","Tail"],
+  "Tail":["Descender","Leg","Terminal"],
+  "Ear":["Finial","Terminal","Spur"],
+  "Link":["Stem","Crossbar","Shoulder"],
+  "Loop":["Bowl","Counter","Descender"],
+  "Terminal":["Finial","Serif","Beak"],
+  "Finial":["Terminal","Beak","Serif"],
+  "Spur":["Serif","Beak","Terminal"],
+  "Serif":["Bracket","Terminal","Beak"],
+  "Bracket":["Serif","Spur","Stem"],
+  "Vertex":["Apex","Crotch","Terminal"],
+  "Apex":["Vertex","Crotch","Finial"],
+  "Crotch":["Vertex","Apex","Counter"],
+  "Tittle":["Finial","Terminal","Spur"],
+  "Eye":["Counter","Aperture","Bowl"],
+  "Beak":["Finial","Serif","Terminal"],
+  "Baseline":["X-height","Cap height","Descender line"],
+  "X-height":["Baseline","Cap height","Ascender"],
+  "Cap height":["X-height","Baseline","Ascender"],
+  "Descender line":["Baseline","X-height","Descender"]
+};
+
+const fonts = {
+  serif: [
+    {label:"Transitional Serif", css:'Georgia, "Times New Roman", serif'},
+    {label:"Old Style Serif", css:'"Times New Roman", Georgia, serif'}
+  ],
+  sans: [
+    {label:"Sans Serif", css:'Arial, Helvetica, sans-serif'},
+    {label:"Humanist Sans", css:'"Trebuchet MS", Arial, sans-serif'}
+  ]
+};
+
+let questions=[], idx=0, score=0, attempts=0, missed=new Set(), mastered=new Set(), current=null;
+
+const $ = id => document.getElementById(id);
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+
+function buildQuestions(){
+  // ensures broad coverage by shuffling unique anatomy terms first
+  return shuffle(bank).slice(0,TOTAL);
+}
+
+function startGame(){
+  questions=buildQuestions(); idx=0; score=0; missed.clear(); mastered.clear();
+  $("start").classList.add("hidden"); $("end").classList.add("hidden"); $("game").classList.remove("hidden");
+  renderQuestion();
+}
+
+function renderQuestion(){
+  current=questions[idx]; attempts=0;
+  $("qNum").textContent=idx+1;
+  $("score").textContent=score;
+  $("bar").style.width=((idx)/TOTAL*100)+"%";
+  $("feedback").className="feedback";
+  $("feedback").innerHTML="";
+  $("nextBtn").classList.add("hidden");
+
+  const char=pick(current.chars);
+  $("char").textContent=char;
+  $("caseLabel").textContent = char === char.toUpperCase() && char !== char.toLowerCase() ? "Uppercase" : "Lowercase";
+
+  const font=pick(fonts[current.family] || fonts.serif);
+  $("glyph").style.fontFamily=font.css;
+  $("familyLabel").textContent=font.label;
+
+  const spot=$("spot"), line=$("guideLine");
+  spot.classList.remove("hidden"); line.classList.add("hidden");
+
+  if(current.line){
+    spot.classList.add("hidden"); line.classList.remove("hidden");
+    const map={baseline:"74%",xheight:"42%",cap:"18%",descender:"88%"};
+    line.style.top=map[current.line];
+  } else {
+    const [x,y,w,h]=current.pos;
+    spot.style.left=x+"%"; spot.style.top=y+"%"; spot.style.width=w+"%"; spot.style.height=h+"%";
+    spot.style.transform="translate(-50%,-50%)";
+  }
+
+  let choices=[current.term, ...(distractorGroups[current.term]||[])];
+  choices=shuffle([...new Set(choices)]).slice(0,4);
+  while(choices.length<4){
+    const t=pick(bank).term;
+    if(!choices.includes(t)) choices.push(t);
+  }
+  choices=shuffle(choices);
+
+  const box=$("answers"); box.innerHTML="";
+  choices.forEach((choice,i)=>{
+    const b=document.createElement("button");
+    b.className="answer";
+    b.dataset.choice=choice;
+    b.innerHTML=`<span>${choice}</span><span class="kbd">${i+1}</span>`;
+    b.addEventListener("click",()=>answer(b,choice));
+    box.appendChild(b);
+  });
+}
+
+function answer(btn,choice){
+  if(btn.disabled) return;
+  attempts++;
+  const correct=choice===current.term;
+  if(correct){
+    const pts=attempts===1?100:50;
+    score+=pts; mastered.add(current.term);
+    reveal(true,`Correct. +${pts} points`,current.explain);
+  } else {
+    btn.classList.add("wrong"); btn.disabled=true;
+    if(attempts<2){
+      showFeedback(false,"Not quite.","Look again at the highlighted form. One more try.");
+    } else {
+      missed.add(current.term);
+      reveal(false,`Answer: ${current.term}`,current.explain);
+    }
+  }
+}
+
+function showFeedback(ok,title,text){
+  const f=$("feedback");
+  f.className="feedback show";
+  f.innerHTML=`<strong>${title}</strong>${text}`;
+}
+
+function reveal(correct,title,text){
+  [...document.querySelectorAll(".answer")].forEach(b=>{
+    b.disabled=true;
+    if(b.dataset.choice===current.term) b.classList.add("correct");
+  });
+  showFeedback(correct,title,text);
+  $("score").textContent=score;
+  $("nextBtn").classList.remove("hidden");
+  $("bar").style.width=((idx+1)/TOTAL*100)+"%";
+}
+
+function next(){
+  idx++;
+  if(idx>=TOTAL) finish();
+  else renderQuestion();
+}
+
+function finish(){
+  $("game").classList.add("hidden"); $("end").classList.remove("hidden");
+  const max=TOTAL*100;
+  const pct=Math.round(score/max*100);
+  $("rank").textContent = pct>=90 ? "ANATOMY ACE" : pct>=75 ? "GLYPH SCOUT" : pct>=60 ? "TYPE DETECTIVE" : "KEEP LOOKING";
+  $("finalScore").innerHTML=`You scored <strong>${score} / ${max}</strong> (${pct}%).`;
+  const review=[];
+  if(mastered.size) review.push(`<p><strong>Strong:</strong> ${[...mastered].join(" · ")}</p>`);
+  if(missed.size) review.push(`<p><strong>Review:</strong> ${[...missed].join(" · ")}</p>`);
+  if(!missed.size) review.push(`<p><strong>Clean sweep.</strong> Your letterforms have nowhere to hide.</p>`);
+  $("review").innerHTML=review.join("");
+}
+
+$("startBtn").addEventListener("click",startGame);
+$("restartBtn").addEventListener("click",startGame);
+$("nextBtn").addEventListener("click",next);
+
+document.addEventListener("keydown",e=>{
+  if(!$("game").classList.contains("hidden")){
+    if(["1","2","3","4"].includes(e.key)){
+      const buttons=[...document.querySelectorAll(".answer")];
+      const b=buttons[Number(e.key)-1];
+      if(b && !b.disabled) b.click();
+    } else if(e.key==="Enter" && !$("nextBtn").classList.contains("hidden")){
+      next();
+    }
+  }
+});
+</script>
+</body>
+</html>

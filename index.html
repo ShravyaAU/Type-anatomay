@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Type Anatomy Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        
+        <!-- START SCREEN -->
+        <div id="start-screen" class="screen active">
+            <h1>Type Anatomy</h1>
+            <p>Identify letterform anatomy by looking at the highlighted portion of the letter.</p>
+            <p><strong>Rules:</strong> 20 questions. 100 points total. Use keys 1-4 or click to answer.</p>
+            <button id="start-btn" class="primary-btn">Start Game</button>
+        </div>
+
+        <!-- GAME SCREEN -->
+        <div id="game-screen" class="screen">
+            <div class="header">
+                <span id="progress">Question: 1 / 20</span>
+                <span id="score">Score: 0</span>
+            </div>
+            
+            <!-- VISUAL AREA: Replace the text inside here with your SVG files later -->
+            <div id="visual-cue" class="letter-display">
+                <span id="letter-placeholder">A</span>
+            </div>
+            
+            <div id="feedback-area" class="hidden">
+                <p id="feedback-text"></p>
+                <button id="next-btn" class="primary-btn">Next Question (Enter)</button>
+            </div>
+
+            <div id="options-grid">
+                <button class="option-btn" data-index="0"><span class="key-hint">1</span> <span class="opt-text"></span></button>
+                <button class="option-btn" data-index="1"><span class="key-hint">2</span> <span class="opt-text"></span></button>
+                <button class="option-btn" data-index="2"><span class="key-hint">3</span> <span class="opt-text"></span></button>
+                <button class="option-btn" data-index="3"><span class="key-hint">4</span> <span class="opt-text"></span></button>
+            </div>
+        </div>
+
+        <!-- END SCREEN (For Canvas Screenshot) -->
+        <div id="end-screen" class="screen">
+            <h1>Game Complete</h1>
+            <div class="screenshot-box">
+                <h2>Final Score: <span id="final-score">0</span> / 100</h2>
+                <h3 id="attempt-tracker"></h3>
+                <p id="timestamp"></p>
+                <p class="warning">Take a screenshot of this box to submit to Canvas.</p>
+            </div>
+            <button id="restart-btn" class="secondary-btn">Play Again (Practice)</button>
+        </div>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
