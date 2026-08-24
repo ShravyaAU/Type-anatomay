@@ -1,16 +1,116 @@
 // Bank of Anatomy Terms and valid letters (Extracted from Design Doc)
+// Upgraded Anatomy Bank with Arrow Coordinates
 const anatomyBank = [
-    { term: "Ascender", letters: ["b", "d", "f", "h", "k", "l"] },
-    { term: "Descender", letters: ["g", "j", "p", "q", "y"] },
-    { term: "Bowl", letters: ["B", "D", "O", "P", "R", "a", "b", "d", "g", "p", "q"] },
-    { term: "Counter", letters: ["A", "B", "D", "O", "P", "R", "a", "b", "d", "e", "g", "o", "p", "q"] },
-    { term: "Crossbar", letters: ["A", "H", "e", "f", "t"] },
-    { term: "Shoulder", letters: ["h", "m", "n"] },
-    { term: "Tail", letters: ["Q", "R", "j"] },
-    { term: "Tittle", letters: ["i", "j"] },
-    { term: "Apex", letters: ["A", "M", "N"] },
-    { term: "Crotch", letters: ["K", "M", "N", "V", "W"] }
+    { 
+        term: "Ascender", 
+        examples: [
+            { letter: "b", css: { top: "10%", left: "15%", rotate: "0deg" } },
+            { letter: "d", css: { top: "10%", left: "80%", rotate: "180deg" } },
+            { letter: "f", css: { top: "10%", left: "50%", rotate: "90deg" } },
+            { letter: "h", css: { top: "10%", left: "15%", rotate: "0deg" } },
+            { letter: "k", css: { top: "10%", left: "15%", rotate: "0deg" } },
+            { letter: "l", css: { top: "10%", left: "50%", rotate: "90deg" } }
+        ] 
+    },
+    { 
+        term: "Descender", 
+        examples: [
+            { letter: "g", css: { top: "90%", left: "50%", rotate: "-90deg" } },
+            { letter: "j", css: { top: "90%", left: "30%", rotate: "-90deg" } },
+            { letter: "p", css: { top: "90%", left: "15%", rotate: "0deg" } },
+            { letter: "q", css: { top: "90%", left: "80%", rotate: "180deg" } },
+            { letter: "y", css: { top: "90%", left: "50%", rotate: "-90deg" } }
+        ] 
+    },
+    { 
+        term: "Bowl", 
+        examples: [
+            { letter: "B", css: { top: "25%", left: "75%", rotate: "180deg" } },
+            { letter: "D", css: { top: "50%", left: "80%", rotate: "180deg" } },
+            { letter: "O", css: { top: "50%", left: "85%", rotate: "180deg" } },
+            { letter: "P", css: { top: "25%", left: "75%", rotate: "180deg" } },
+            { letter: "R", css: { top: "25%", left: "75%", rotate: "180deg" } },
+            { letter: "a", css: { top: "60%", left: "15%", rotate: "0deg" } },
+            { letter: "b", css: { top: "60%", left: "75%", rotate: "180deg" } },
+            { letter: "d", css: { top: "60%", left: "15%", rotate: "0deg" } },
+            { letter: "g", css: { top: "25%", left: "50%", rotate: "90deg" } },
+            { letter: "p", css: { top: "25%", left: "75%", rotate: "180deg" } },
+            { letter: "q", css: { top: "25%", left: "15%", rotate: "0deg" } }
+        ] 
+    },
+    { 
+        term: "Counter", 
+        examples: [
+            { letter: "A", css: { top: "30%", left: "50%", rotate: "90deg" } },
+            { letter: "B", css: { top: "75%", left: "50%", rotate: "90deg" } },
+            { letter: "D", css: { top: "50%", left: "50%", rotate: "90deg" } },
+            { letter: "O", css: { top: "50%", left: "50%", rotate: "90deg" } },
+            { letter: "P", css: { top: "25%", left: "50%", rotate: "90deg" } },
+            { letter: "R", css: { top: "25%", left: "50%", rotate: "90deg" } },
+            { letter: "a", css: { top: "60%", left: "50%", rotate: "90deg" } },
+            { letter: "b", css: { top: "60%", left: "50%", rotate: "90deg" } },
+            { letter: "d", css: { top: "60%", left: "50%", rotate: "90deg" } },
+            { letter: "e", css: { top: "25%", left: "50%", rotate: "90deg" } },
+            { letter: "g", css: { top: "25%", left: "50%", rotate: "90deg" } },
+            { letter: "o", css: { top: "50%", left: "50%", rotate: "90deg" } },
+            { letter: "p", css: { top: "25%", left: "50%", rotate: "90deg" } },
+            { letter: "q", css: { top: "25%", left: "50%", rotate: "90deg" } }
+        ] 
+    },
+    { 
+        term: "Crossbar", 
+        examples: [
+            { letter: "A", css: { top: "60%", left: "50%", rotate: "90deg" } },
+            { letter: "H", css: { top: "50%", left: "50%", rotate: "90deg" } },
+            { letter: "e", css: { top: "50%", left: "50%", rotate: "90deg" } },
+            { letter: "f", css: { top: "40%", left: "50%", rotate: "90deg" } },
+            { letter: "t", css: { top: "30%", left: "50%", rotate: "90deg" } }
+        ] 
+    },
+    { 
+        term: "Shoulder", 
+        examples: [
+            { letter: "h", css: { top: "40%", left: "60%", rotate: "90deg" } },
+            { letter: "m", css: { top: "40%", left: "40%", rotate: "90deg" } },
+            { letter: "n", css: { top: "40%", left: "60%", rotate: "90deg" } }
+        ] 
+    },
+    { 
+        term: "Tail", 
+        examples: [
+            { letter: "Q", css: { top: "85%", left: "75%", rotate: "180deg" } },
+            { letter: "R", css: { top: "85%", left: "80%", rotate: "180deg" } },
+            { letter: "j", css: { top: "90%", left: "15%", rotate: "0deg" } }
+        ] 
+    },
+    { 
+        term: "Tittle", 
+        examples: [
+            { letter: "i", css: { top: "5%", left: "50%", rotate: "90deg" } },
+            { letter: "j", css: { top: "5%", left: "50%", rotate: "90deg" } }
+        ] 
+    },
+    { 
+        term: "Apex", 
+        examples: [
+            { letter: "A", css: { top: "5%", left: "50%", rotate: "90deg" } },
+            { letter: "M", css: { top: "5%", left: "15%", rotate: "90deg" } },
+            { letter: "N", css: { top: "5%", left: "15%", rotate: "90deg" } }
+        ] 
+    },
+    { 
+        term: "Crotch", 
+        examples: [
+            { letter: "K", css: { top: "50%", left: "40%", rotate: "0deg" } },
+            { letter: "M", css: { top: "40%", left: "50%", rotate: "-90deg" } },
+            { letter: "N", css: { top: "85%", left: "80%", rotate: "-90deg" } },
+            { letter: "V", css: { top: "80%", left: "50%", rotate: "-90deg" } },
+            { letter: "W", css: { top: "80%", left: "25%", rotate: "-90deg" } }
+        ] 
+    }
 ];
+
+const arrowPointer = document.getElementById('arrow-pointer');
 
 const TOTAL_QUESTIONS = 20;
 const POINTS_PER_QUESTION = 5;
