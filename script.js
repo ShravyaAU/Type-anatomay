@@ -1,116 +1,16 @@
-// Bank of Anatomy Terms and valid letters (Extracted from Design Doc)
 // Upgraded Anatomy Bank with Arrow Coordinates
 const anatomyBank = [
-    { 
-        term: "Ascender", 
-        examples: [
-            { letter: "b", css: { top: "10%", left: "15%", rotate: "0deg" } },
-            { letter: "d", css: { top: "10%", left: "80%", rotate: "180deg" } },
-            { letter: "f", css: { top: "10%", left: "50%", rotate: "90deg" } },
-            { letter: "h", css: { top: "10%", left: "15%", rotate: "0deg" } },
-            { letter: "k", css: { top: "10%", left: "15%", rotate: "0deg" } },
-            { letter: "l", css: { top: "10%", left: "50%", rotate: "90deg" } }
-        ] 
-    },
-    { 
-        term: "Descender", 
-        examples: [
-            { letter: "g", css: { top: "90%", left: "50%", rotate: "-90deg" } },
-            { letter: "j", css: { top: "90%", left: "30%", rotate: "-90deg" } },
-            { letter: "p", css: { top: "90%", left: "15%", rotate: "0deg" } },
-            { letter: "q", css: { top: "90%", left: "80%", rotate: "180deg" } },
-            { letter: "y", css: { top: "90%", left: "50%", rotate: "-90deg" } }
-        ] 
-    },
-    { 
-        term: "Bowl", 
-        examples: [
-            { letter: "B", css: { top: "25%", left: "75%", rotate: "180deg" } },
-            { letter: "D", css: { top: "50%", left: "80%", rotate: "180deg" } },
-            { letter: "O", css: { top: "50%", left: "85%", rotate: "180deg" } },
-            { letter: "P", css: { top: "25%", left: "75%", rotate: "180deg" } },
-            { letter: "R", css: { top: "25%", left: "75%", rotate: "180deg" } },
-            { letter: "a", css: { top: "60%", left: "15%", rotate: "0deg" } },
-            { letter: "b", css: { top: "60%", left: "75%", rotate: "180deg" } },
-            { letter: "d", css: { top: "60%", left: "15%", rotate: "0deg" } },
-            { letter: "g", css: { top: "25%", left: "50%", rotate: "90deg" } },
-            { letter: "p", css: { top: "25%", left: "75%", rotate: "180deg" } },
-            { letter: "q", css: { top: "25%", left: "15%", rotate: "0deg" } }
-        ] 
-    },
-    { 
-        term: "Counter", 
-        examples: [
-            { letter: "A", css: { top: "30%", left: "50%", rotate: "90deg" } },
-            { letter: "B", css: { top: "75%", left: "50%", rotate: "90deg" } },
-            { letter: "D", css: { top: "50%", left: "50%", rotate: "90deg" } },
-            { letter: "O", css: { top: "50%", left: "50%", rotate: "90deg" } },
-            { letter: "P", css: { top: "25%", left: "50%", rotate: "90deg" } },
-            { letter: "R", css: { top: "25%", left: "50%", rotate: "90deg" } },
-            { letter: "a", css: { top: "60%", left: "50%", rotate: "90deg" } },
-            { letter: "b", css: { top: "60%", left: "50%", rotate: "90deg" } },
-            { letter: "d", css: { top: "60%", left: "50%", rotate: "90deg" } },
-            { letter: "e", css: { top: "25%", left: "50%", rotate: "90deg" } },
-            { letter: "g", css: { top: "25%", left: "50%", rotate: "90deg" } },
-            { letter: "o", css: { top: "50%", left: "50%", rotate: "90deg" } },
-            { letter: "p", css: { top: "25%", left: "50%", rotate: "90deg" } },
-            { letter: "q", css: { top: "25%", left: "50%", rotate: "90deg" } }
-        ] 
-    },
-    { 
-        term: "Crossbar", 
-        examples: [
-            { letter: "A", css: { top: "60%", left: "50%", rotate: "90deg" } },
-            { letter: "H", css: { top: "50%", left: "50%", rotate: "90deg" } },
-            { letter: "e", css: { top: "50%", left: "50%", rotate: "90deg" } },
-            { letter: "f", css: { top: "40%", left: "50%", rotate: "90deg" } },
-            { letter: "t", css: { top: "30%", left: "50%", rotate: "90deg" } }
-        ] 
-    },
-    { 
-        term: "Shoulder", 
-        examples: [
-            { letter: "h", css: { top: "40%", left: "60%", rotate: "90deg" } },
-            { letter: "m", css: { top: "40%", left: "40%", rotate: "90deg" } },
-            { letter: "n", css: { top: "40%", left: "60%", rotate: "90deg" } }
-        ] 
-    },
-    { 
-        term: "Tail", 
-        examples: [
-            { letter: "Q", css: { top: "85%", left: "75%", rotate: "180deg" } },
-            { letter: "R", css: { top: "85%", left: "80%", rotate: "180deg" } },
-            { letter: "j", css: { top: "90%", left: "15%", rotate: "0deg" } }
-        ] 
-    },
-    { 
-        term: "Tittle", 
-        examples: [
-            { letter: "i", css: { top: "5%", left: "50%", rotate: "90deg" } },
-            { letter: "j", css: { top: "5%", left: "50%", rotate: "90deg" } }
-        ] 
-    },
-    { 
-        term: "Apex", 
-        examples: [
-            { letter: "A", css: { top: "5%", left: "50%", rotate: "90deg" } },
-            { letter: "M", css: { top: "5%", left: "15%", rotate: "90deg" } },
-            { letter: "N", css: { top: "5%", left: "15%", rotate: "90deg" } }
-        ] 
-    },
-    { 
-        term: "Crotch", 
-        examples: [
-            { letter: "K", css: { top: "50%", left: "40%", rotate: "0deg" } },
-            { letter: "M", css: { top: "40%", left: "50%", rotate: "-90deg" } },
-            { letter: "N", css: { top: "85%", left: "80%", rotate: "-90deg" } },
-            { letter: "V", css: { top: "80%", left: "50%", rotate: "-90deg" } },
-            { letter: "W", css: { top: "80%", left: "25%", rotate: "-90deg" } }
-        ] 
-    }
+    { term: "Ascender", examples: [ { letter: "b", css: { top: "10%", left: "15%", rotate: "0deg" } }, { letter: "d", css: { top: "10%", left: "80%", rotate: "180deg" } }, { letter: "f", css: { top: "10%", left: "50%", rotate: "90deg" } }, { letter: "h", css: { top: "10%", left: "15%", rotate: "0deg" } }, { letter: "k", css: { top: "10%", left: "15%", rotate: "0deg" } }, { letter: "l", css: { top: "10%", left: "50%", rotate: "90deg" } } ] },
+    { term: "Descender", examples: [ { letter: "g", css: { top: "90%", left: "50%", rotate: "-90deg" } }, { letter: "j", css: { top: "90%", left: "30%", rotate: "-90deg" } }, { letter: "p", css: { top: "90%", left: "15%", rotate: "0deg" } }, { letter: "q", css: { top: "90%", left: "80%", rotate: "180deg" } }, { letter: "y", css: { top: "90%", left: "50%", rotate: "-90deg" } } ] },
+    { term: "Bowl", examples: [ { letter: "B", css: { top: "25%", left: "75%", rotate: "180deg" } }, { letter: "D", css: { top: "50%", left: "80%", rotate: "180deg" } }, { letter: "O", css: { top: "50%", left: "85%", rotate: "180deg" } }, { letter: "P", css: { top: "25%", left: "75%", rotate: "180deg" } }, { letter: "R", css: { top: "25%", left: "75%", rotate: "180deg" } }, { letter: "a", css: { top: "60%", left: "15%", rotate: "0deg" } }, { letter: "b", css: { top: "60%", left: "75%", rotate: "180deg" } }, { letter: "d", css: { top: "60%", left: "15%", rotate: "0deg" } }, { letter: "g", css: { top: "25%", left: "50%", rotate: "90deg" } }, { letter: "p", css: { top: "25%", left: "75%", rotate: "180deg" } }, { letter: "q", css: { top: "25%", left: "15%", rotate: "0deg" } } ] },
+    { term: "Counter", examples: [ { letter: "A", css: { top: "30%", left: "50%", rotate: "90deg" } }, { letter: "B", css: { top: "75%", left: "50%", rotate: "90deg" } }, { letter: "D", css: { top: "50%", left: "50%", rotate: "90deg" } }, { letter: "O", css: { top: "50%", left: "50%", rotate: "90deg" } }, { letter: "P", css: { top: "25%", left: "50%", rotate: "90deg" } }, { letter: "R", css: { top: "25%", left: "50%", rotate: "90deg" } }, { letter: "a", css: { top: "60%", left: "50%", rotate: "90deg" } }, { letter: "b", css: { top: "60%", left: "50%", rotate: "90deg" } }, { letter: "d", css: { top: "60%", left: "50%", rotate: "90deg" } }, { letter: "e", css: { top: "25%", left: "50%", rotate: "90deg" } }, { letter: "g", css: { top: "25%", left: "50%", rotate: "90deg" } }, { letter: "o", css: { top: "50%", left: "50%", rotate: "90deg" } }, { letter: "p", css: { top: "25%", left: "50%", rotate: "90deg" } }, { letter: "q", css: { top: "25%", left: "50%", rotate: "90deg" } } ] },
+    { term: "Crossbar", examples: [ { letter: "A", css: { top: "60%", left: "50%", rotate: "90deg" } }, { letter: "H", css: { top: "50%", left: "50%", rotate: "90deg" } }, { letter: "e", css: { top: "50%", left: "50%", rotate: "90deg" } }, { letter: "f", css: { top: "40%", left: "50%", rotate: "90deg" } }, { letter: "t", css: { top: "30%", left: "50%", rotate: "90deg" } } ] },
+    { term: "Shoulder", examples: [ { letter: "h", css: { top: "40%", left: "60%", rotate: "90deg" } }, { letter: "m", css: { top: "40%", left: "40%", rotate: "90deg" } }, { letter: "n", css: { top: "40%", left: "60%", rotate: "90deg" } } ] },
+    { term: "Tail", examples: [ { letter: "Q", css: { top: "85%", left: "75%", rotate: "180deg" } }, { letter: "R", css: { top: "85%", left: "80%", rotate: "180deg" } }, { letter: "j", css: { top: "90%", left: "15%", rotate: "0deg" } } ] },
+    { term: "Tittle", examples: [ { letter: "i", css: { top: "5%", left: "50%", rotate: "90deg" } }, { letter: "j", css: { top: "5%", left: "50%", rotate: "90deg" } } ] },
+    { term: "Apex", examples: [ { letter: "A", css: { top: "5%", left: "50%", rotate: "90deg" } }, { letter: "M", css: { top: "5%", left: "15%", rotate: "90deg" } }, { letter: "N", css: { top: "5%", left: "15%", rotate: "90deg" } } ] },
+    { term: "Crotch", examples: [ { letter: "K", css: { top: "50%", left: "40%", rotate: "0deg" } }, { letter: "M", css: { top: "40%", left: "50%", rotate: "-90deg" } }, { letter: "N", css: { top: "85%", left: "80%", rotate: "-90deg" } }, { letter: "V", css: { top: "80%", left: "50%", rotate: "-90deg" } }, { letter: "W", css: { top: "80%", left: "25%", rotate: "-90deg" } } ] }
 ];
-
-const arrowPointer = document.getElementById('arrow-pointer');
 
 const TOTAL_QUESTIONS = 20;
 const POINTS_PER_QUESTION = 5;
@@ -135,6 +35,7 @@ const ui = {
     feedbackText: document.getElementById('feedback-text'),
     nextBtn: document.getElementById('next-btn')
 };
+const arrowPointer = document.getElementById('arrow-pointer');
 
 // --- Initialization ---
 document.getElementById('start-btn').addEventListener('click', startGame);
@@ -157,11 +58,11 @@ function startGame() {
 function generateQuestions() {
     questions = [];
     for (let i = 0; i < TOTAL_QUESTIONS; i++) {
-        // Pick a random concept
+        // Pick a random concept and a specific mapped example
         const randomConcept = anatomyBank[Math.floor(Math.random() * anatomyBank.length)];
-        const randomLetter = randomConcept.letters[Math.floor(Math.random() * randomConcept.letters.length)];
+        const example = randomConcept.examples[Math.floor(Math.random() * randomConcept.examples.length)];
         
-        // Generate smart distractors (unique terms)
+        // Generate smart distractors
         let options = [randomConcept.term];
         while (options.length < 4) {
             let randomDistractor = anatomyBank[Math.floor(Math.random() * anatomyBank.length)].term;
@@ -174,9 +75,10 @@ function generateQuestions() {
         options = options.sort(() => Math.random() - 0.5);
         
         questions.push({
-            letter: randomLetter,
+            letter: example.letter,
             correctAnswer: randomConcept.term,
-            options: options
+            options: options,
+            highlightCSS: example.css // Save the coordinates for this specific question
         });
     }
 }
@@ -191,8 +93,12 @@ function updateUI() {
     ui.progress.innerText = `Question: ${currentQuestionIndex + 1} / ${TOTAL_QUESTIONS}`;
     ui.score.innerText = `Score: ${score}`;
     
-    // NOTE: For the final SVG build, this is where you change the innerHTML to your <svg> tags based on q.letter and q.correctAnswer
     ui.letterPlaceholder.innerText = q.letter; 
+    
+    // Position the tip of the arrow at the coordinates and apply rotation
+    arrowPointer.style.top = q.highlightCSS.top;
+    arrowPointer.style.left = q.highlightCSS.left;
+    arrowPointer.style.transform = `translate(-100%, -50%) rotate(${q.highlightCSS.rotate})`;
     
     ui.optionBtns.forEach((btn, index) => {
         btn.querySelector('.opt-text').innerText = q.options[index];
