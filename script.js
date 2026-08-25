@@ -223,15 +223,23 @@ function renderQuestion() {
     ui.feedbackArea.classList.add('hidden');
     ui.nextBtn.classList.add('hidden');
     
+    // EVERY question shows arrow pointer and target dot
+    ui.arrowPointer.classList.remove('hidden');
+    ui.targetDot.classList.remove('hidden');
+
     if (q.isLine) {
-        ui.arrowPointer.classList.add('hidden');
-        ui.targetDot.classList.add('hidden');
         ui.guideLine.classList.remove('hidden');
         ui.guideLine.style.top = q.linePos;
+        
+        // Position arrow and target dot directly pointing to the line at left 20%
+        ui.targetDot.style.top = q.linePos;
+        ui.targetDot.style.left = "20%";
+        
+        ui.arrowPointer.style.top = q.linePos;
+        ui.arrowPointer.style.left = "20%";
+        ui.arrowPointer.style.transform = `translate(-91.667%, -50%) rotate(0deg)`;
     } else {
         ui.guideLine.classList.add('hidden');
-        ui.arrowPointer.classList.remove('hidden');
-        ui.targetDot.classList.remove('hidden');
         
         // Position target dot center at feature point
         ui.targetDot.style.top = q.highlightCSS.top;
@@ -261,7 +269,7 @@ function handleAnswer(selectedAnswer, btnElement) {
     const isCorrect = selectedAnswer === q.correctAnswer;
     
     if (isCorrect) {
-        const pts = attempts === 1 ? 100 : 50;
+        const pts = attempts === 1 ? 10 : 5;
         score += pts;
         masteredTerms.add(q.correctAnswer);
         
@@ -313,7 +321,7 @@ ui.nextBtn.addEventListener('click', () => {
 function endGame() {
     switchScreen('end');
     
-    const maxScore = TOTAL_QUESTIONS * 100;
+    const maxScore = TOTAL_QUESTIONS * 10;
     const percentage = Math.round((score / maxScore) * 100);
     
     ui.finalStudentName.innerText = `Student: ${studentName}`;
