@@ -12,32 +12,46 @@
         <!-- START SCREEN -->
         <div id="start-screen" class="screen active">
             <h1>Type Anatomy</h1>
-            <p>Identify letterform anatomy by looking at the highlighted portion of the letter.</p>
-            <p><strong>Rules:</strong> 20 questions. 100 points total. Use keys 1-4 or click to answer.</p>
+            <p>Identify letterform anatomy by looking at the highlighted portion of each letter.</p>
+            <p><strong>Rules:</strong> 15 randomized questions. No letter repeats during a game!</p>
+            
+            <div class="name-input-group">
+                <label for="student-name">Student Name:</label>
+                <input type="text" id="student-name" placeholder="Enter your full name" autocomplete="name" required />
+                <p id="name-error" class="name-error hidden">⚠️ Please enter your name before starting the game.</p>
+            </div>
+
             <button id="start-btn" class="primary-btn">Start Game</button>
+            <p class="sub-hint">Keyboard: Use 1–4 to answer. Press Enter to advance.</p>
         </div>
 
         <!-- GAME SCREEN -->
         <div id="game-screen" class="screen">
             <div class="header">
-                <span id="progress">Question: 1 / 20</span>
+                <span id="student-display">Student: —</span>
+                <span id="progress">Question: 1 / 15</span>
                 <span id="score">Score: 0</span>
             </div>
             
-            <!-- VISUAL AREA: Replace the text inside here with your SVG files later -->
+            <!-- VISUAL AREA -->
             <div id="visual-cue">
-                <!-- This new div shrink-wraps the letter to trap the arrow -->
                 <div id="letter-bounds">
                     <span id="letter-placeholder">A</span>
                     
+                    <!-- Precision Target Dot -->
+                    <div id="target-dot"></div>
+
                     <!-- Arrow Pointer -->
                     <div id="arrow-pointer">
                         <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                             <path d="M2 10 h 12 v -6 l 8 8 l -8 8 v -6 h -12 z" fill="#FFC627" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
                         </svg>
                     </div>
+
+                    <!-- Line Guide for Alignment Terms -->
+                    <div id="guide-line" class="hidden"></div>
                 </div>
-            </div>/div>
+            </div>
             
             <div id="feedback-area" class="hidden">
                 <p id="feedback-text"></p>
@@ -56,10 +70,12 @@
         <div id="end-screen" class="screen">
             <h1>Game Complete</h1>
             <div class="screenshot-box">
-                <h2>Final Score: <span id="final-score">0</span> / 100</h2>
-                <h3 id="attempt-tracker"></h3>
+                <h2 id="final-student-name">Student: —</h2>
+                <h3>Final Score: <span id="final-score">0</span> / 1500 (<span id="final-percent">0</span>%)</h3>
+                <h4 id="attempt-tracker"></h4>
                 <p id="timestamp"></p>
-                <p class="warning">Take a screenshot of this box to submit to Canvas.</p>
+                <div id="performance-summary"></div>
+                <p class="warning">📸 Take a screenshot of this box to submit to Canvas.</p>
             </div>
             <button id="restart-btn" class="secondary-btn">Play Again (Practice)</button>
         </div>
